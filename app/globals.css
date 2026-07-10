@@ -1,26 +1,493 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Thin.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Thin Italic.otf') format('opentype');
+  font-weight: 100;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR ExtraLight.otf') format('opentype');
+  font-weight: 200;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR ExtraLight Italic.otf') format('opentype');
+  font-weight: 200;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Light Italic.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Regular Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Medium Italic.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR SemiBold Italic.otf') format('opentype');
+  font-weight: 600;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Bold Italic.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Moomoo BR';
+  src: url('/fonts/Moomoo BR Black Italic.otf') format('opentype');
+  font-weight: 900;
+  font-style: italic;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-brand: 'Moomoo BR', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Moomoo BR', sans-serif;
+  background: #ffffff;
+  color: #000000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.section-row {
+  display: block;
+  border-top: 1px solid #e8e8e8;
+  text-decoration: none;
+  color: inherit;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-50%) scale(0.95); }
+  to { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translate(calc(100% + 8px), -50%) scale(0.9); }
+  to { opacity: 1; transform: translate(100%, -50%) scale(1); }
+}
+
+[data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+::selection {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+@keyframes charFadeIn {
+  from { opacity: 0; filter: blur(4px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+.note-char {
+  opacity: 0;
+  display: inline;
+  animation: charFadeIn 0.35s ease forwards;
+}
+
+@keyframes panelFadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes panelSlideRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes panelSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-enter-float {
+  animation: panelFadeIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.panel-enter-right {
+  animation: panelSlideRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.panel-enter-bottom {
+  animation: panelSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translate(-50%, -100%) scale(0.85); }
+  to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+}
+
+.footer-link {
+  display: block;
+  padding: 20px 24px;
+  text-decoration: none;
+  color: #000;
+  transition: color 0.15s;
+}
+
+.footer-link:hover {
+  color: #FF6B00;
+}
+
+/* ===== Page layout (sidebar + content) ===== */
+
+.page-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  font-family: 'Moomoo BR', sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  grid-row: 1 / -1;
+  border-right: 1px solid #e8e8e8;
+  padding: 24px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  padding: 0 24px 28px;
+  text-decoration: none;
+}
+
+.sidebar-logo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: #FF6B00;
+  border-radius: 5px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.sidebar-section {
+  padding: 0 0 20px;
+  border-bottom: 1px solid #e8e8e8;
+  margin-bottom: 20px;
+}
+
+.sidebar-section:last-child {
+  border-bottom: none;
+}
+
+.sidebar-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+  padding: 0 24px 10px;
+}
+
+.sidebar-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.sidebar-item {
+  font-size: 13px;
+  font-weight: 400;
+  color: #888;
+  text-decoration: none;
+  padding: 5px 0;
+  transition: color 0.15s;
+}
+
+.sidebar-item:hover {
+  color: #000;
+}
+
+.sidebar-item.active {
+  color: #000;
+  font-weight: 500;
+}
+
+.sidebar-chevron {
+  background: none;
+  border: none;
+  font-size: 10px;
+  color: #888;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+.sidebar-subs {
+  padding: 2px 0 4px 24px;
+}
+
+.sidebar-sub {
+  display: block;
+  font-size: 12px;
+  color: #999;
+  text-decoration: none;
+  padding: 4px 24px;
+  transition: color 0.15s;
+}
+
+.sidebar-sub:hover {
+  color: #000;
+}
+
+/* Top bar */
+.page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 24px 48px 0;
+}
+
+.page-topbar-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #000;
+}
+
+/* Content */
+.page-content {
+  padding: 60px 48px 120px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.content-hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.content-h1 {
+  font-size: 96px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.content-intro {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #000;
+  max-width: 640px;
+  margin-left: auto;
+  padding-bottom: 8px;
+}
+
+.content-section {
+  padding-top: 64px;
+}
+
+.content-h2 {
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 28px;
+}
+
+.content-h3 {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-top: 48px;
+  margin-bottom: 20px;
+}
+
+.content-body {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #333;
+  margin-bottom: 14px;
+  max-width: 900px;
+}
+
+.content-emphasis {
+  font-weight: 500;
+  font-size: 19px;
+  color: #000;
+}
+
+/* Gray placeholder images */
+.content-image {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  background: #f0f0f0;
+  border-radius: 12px;
+  margin: 32px 0;
+}
+
+.content-image-hero {
+  background: #FF6B00;
+  margin-bottom: 0;
+}
+
+/* Callout blocks */
+.content-callout {
+  margin: 32px 0;
+  padding: 32px 0;
+  border-top: 1px solid #e8e8e8;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.content-callout-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.content-callout-text {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #000;
+  letter-spacing: -0.01em;
+}
+
+/* H4 */
+.content-h4 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 40px;
+  margin-bottom: 14px;
+  color: #000;
+}
+
+/* Do / Don't example blocks */
+.example-block {
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin: 16px 0;
+  max-width: 700px;
+}
+
+.example-dont {
+  background: #fdf2f2;
+  border-left: 3px solid #e53e3e;
+}
+
+.example-do {
+  background: #f0fdf4;
+  border-left: 3px solid #22c55e;
+}
+
+.example-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.example-dont .example-label {
+  color: #e53e3e;
+}
+
+.example-do .example-label {
+  color: #22c55e;
+}
+
+.example-text {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #000;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+.example-note {
+  font-size: 14px;
+  color: #888;
+  font-style: italic;
 }
